@@ -67,7 +67,6 @@ source "$UTILS_DIR/check_connection.sh"
 source "$UTILS_DIR/check_repo.sh"
 source "$UTILS_DIR/check_git.sh"
 source "$UTILS_DIR/setup_git.sh"
-source "$UTILS_DIR/check_sudo.sh"
 source "$UTILS_DIR/check_user.sh"
 source "$UTILS_DIR/colors.sh"
 source "$UTILS_DIR/usage.sh"
@@ -90,10 +89,6 @@ clone_regex='^[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+$'
 if [[ "$1" == "--help" || "$#" -lt 1 ]]; then
   usage
 fi
-
-# prompt for sudo
-# password if required
-allow_sudo
 
 # Setting up git
 setup_git

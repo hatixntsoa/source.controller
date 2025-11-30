@@ -44,7 +44,6 @@ source "$UTILS_DIR/check_connection.sh"
 source "$UTILS_DIR/check_remote.sh"
 source "$UTILS_DIR/check_git.sh"
 source "$UTILS_DIR/setup_git.sh"
-source "$UTILS_DIR/check_sudo.sh"
 source "$UTILS_DIR/colors.sh"
 source "$UTILS_DIR/usage.sh"
 
@@ -62,10 +61,6 @@ function usage {
 
 # Check if --help is the first argument
 [ "$1" = "--help" ] && usage
-
-# prompt for sudo
-# password if required
-allow_sudo
 
 # Setting up git
 setup_git
