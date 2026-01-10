@@ -55,7 +55,7 @@ function ghv {
         else
           new_visibility=$([ "$isPrivate" = "true" ] && echo "public" || echo "private")
           toggle_visibility() {
-            printf "${BOLD}${RESET_COLOR} Make ${LIGHT_BLUE}$repo_name ${RESET_COLOR}repo ${GREEN}$new_visibility ${RESET_COLOR}? (y/n) "
+            printf "${BOLD}${RESET_COLOR} Make ${LIGHT_BLUE}$repo_name ${RESET_COLOR}repo ${GREEN}$new_visibility ${RESET_COLOR}? [y|n] "
             read -r change_visibility
             if [ "$change_visibility" = "y" ]; then
               # toggle visibility

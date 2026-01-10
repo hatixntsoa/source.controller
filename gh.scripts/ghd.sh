@@ -112,7 +112,7 @@ setup_git
 
 # Function to delete local repo
 function delete_local_repo {
-	printf "${BOLD}${RESET} Delete ${GREEN}local ${RESET_COLOR}repo ${LIGHT_BLUE}$1 ${RESET}? (y/n) ${RESET}"
+	printf "${BOLD}${RESET} Delete ${GREEN}local ${RESET_COLOR}repo ${LIGHT_BLUE}$1 ${RESET}? [y|n] ${RESET}"
 	read delete_local_repo
 
 	if [ "$delete_local_repo" = "y" ]; then
@@ -130,7 +130,7 @@ function delete_local_repo {
 
 # Function to delete GitHub repo
 function delete_repo {
-	printf "${BOLD} Delete ${GREEN}$repo_visibility ${RESET_COLOR}repo ${LIGHT_BLUE}$1 ${RESET_COLOR}? (y/n) ${RESET}"
+	printf "${BOLD} Delete ${GREEN}$repo_visibility ${RESET_COLOR}repo ${LIGHT_BLUE}$1 ${RESET_COLOR}? [y|n] ${RESET}"
 	read delete_repo
 
 	if [ "$delete_repo" = "y" ]; then

@@ -32,7 +32,7 @@ function gbd {
 				return 0
 			fi
 
-			printf "${BOLD}${RESET_COLOR}Delete remote branch${GREEN} "$current_branch"${RESET_COLOR} ? (y/n) ${RESET}"
+			printf "${BOLD}${RESET_COLOR}Delete remote branch${GREEN} "$current_branch"${RESET_COLOR} ? [y|n] ${RESET}"
 			read delete_remote_branch
 			echo ${RESET}
 
@@ -48,7 +48,7 @@ function gbd {
 		check_delete_branch() {
 			branch_name="$1"
 
-			printf "${BOLD}${RESET_COLOR}Delete branch${GREEN} "$branch_name"${RESET_COLOR} ? (y/n) ${RESET}"
+			printf "${BOLD}${RESET_COLOR}Delete branch${GREEN} "$branch_name"${RESET_COLOR} ? [y|n] ${RESET}"
 			read delete_branch
 
 			if [ "$delete_branch" = "y" ]; then
@@ -92,7 +92,7 @@ function gbd {
 		fi
 
 		check_delete_branch() {
-			printf "${BOLD}${RESET_COLOR}Delete branch${GREEN} "$current_branch"${RESET_COLOR} ? (y/n) ${RESET}"
+			printf "${BOLD}${RESET_COLOR}Delete branch${GREEN} "$current_branch"${RESET_COLOR} ? [y|n] ${RESET}"
 			read delete_branch
 			if [ "$delete_branch" = "y" ]; then
 				# TODO : Remote branch Deletion
@@ -100,7 +100,7 @@ function gbd {
 					if [ "$current_branch" = "$default_branch" ]; then
 						echo "${BOLD}${RESET_COLOR} Fatal ! Cannot Delete the Default Branch "
 					else
-						printf "${BOLD}${RESET_COLOR}Delete remote branch${GREEN} "$current_branch"${RESET_COLOR} ? (y/n) ${RESET}"
+						printf "${BOLD}${RESET_COLOR}Delete remote branch${GREEN} "$current_branch"${RESET_COLOR} ? [y|n] ${RESET}"
 						read delete_remote_branch
 						echo ${RESET}
 						if [ "$delete_remote_branch" = "y" ]; then

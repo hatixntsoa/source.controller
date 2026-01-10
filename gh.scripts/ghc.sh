@@ -39,7 +39,7 @@ function ghc {
     )
 
     check_set_repo() {
-      printf "${BOLD}${RESET_COLOR} Create ${GREEN}$repo_visibility ${RESET_COLOR}repo ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? (y/n) ${RESET}"
+      printf "${BOLD}${RESET_COLOR} Create ${GREEN}$repo_visibility ${RESET_COLOR}repo ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? [y|n] ${RESET}"
       read set_repo
       if [ "$set_repo" = "y" ]; then
         # Create the repo & set it as remote of the local one
@@ -49,7 +49,7 @@ function ghc {
         printf "${BOLD}${GREEN} ${RESET}\n"
 
         check_push() {
-          printf "${BOLD}${RESET_COLOR} Push local commits to ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? (y/n) ${RESET}"
+          printf "${BOLD}${RESET_COLOR} Push local commits to ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? [y|n] ${RESET}"
           read check_push_commit
 
           if [ "$check_push_commit" = "y" ]; then
@@ -79,7 +79,7 @@ function ghc {
     if ! connected; then
       echo "${BOLD} Sorry, you are offline !${RESET}"
       check_local() {
-        printf "${BOLD}${RESET_COLOR} Create ${GREEN}local ${RESET_COLOR}repo ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? (y/n) ${RESET}"
+        printf "${BOLD}${RESET_COLOR} Create ${GREEN}local ${RESET_COLOR}repo ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? [y|n] ${RESET}"
         read create_local
 
         if [ "$create_local" = "y" ]; then
@@ -93,7 +93,7 @@ function ghc {
       check_local
     else
       check_create_repo() {
-        printf "${BOLD}${RESET_COLOR} Create ${GREEN}$repo_visibility ${RESET_COLOR}repo ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? (y/n) ${RESET}"
+        printf "${BOLD}${RESET_COLOR} Create ${GREEN}$repo_visibility ${RESET_COLOR}repo ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? [y|n] ${RESET}"
         read create_repo
         if [ "$create_repo" = "y" ]; then
           # Create the repo & clone it locally
@@ -103,7 +103,7 @@ function ghc {
           printf "${BOLD}${GREEN} ${RESET}\n"
         elif [ "$create_repo" = "n" ]; then
           check_local() {
-            printf "${BOLD}${RESET_COLOR} Create ${GREEN}local ${RESET_COLOR}repo ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? (y/n) ${RESET}"
+            printf "${BOLD}${RESET_COLOR} Create ${GREEN}local ${RESET_COLOR}repo ${LIGHT_BLUE}$repo_name ${RESET_COLOR}? [y|n] ${RESET}"
             read create_local
 
             if [ "$create_local" = "y" ]; then
