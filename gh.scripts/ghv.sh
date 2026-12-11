@@ -25,7 +25,7 @@ function ghv {
     return 0
   fi
 
-  if [ "$#" -eq 0 ] || [ "$1" = "show" ] || [ "$1" = "owner" ]; then
+  if [ "$#" -eq 0 ] || [ "$1" = "show" ] || [ "$1" = "owner" ] || [ "$1" = "link" ]; then
     current_user=$(awk '/user:/ {print $2; exit}' ~/.config/gh/hosts.yml)
 
     if has_remote; then
@@ -37,7 +37,13 @@ function ghv {
       repo_name=$(basename "$(git rev-parse --show-toplevel)")
     fi
 
-    if [ "$repo_owner" != "$current_user" ] && [ "$1" != "owner" ]; then
+    if [ "$1" = "link" ]; then
+      if has_remote; then
+        echo "https://github.com/$repo_owner/$repo_name"
+      else
+        echo "${BOLD} Sorry, this is a local repo !"
+      fi
+    elif [ "$repo_owner" != "$current_user" ] && [ "$1" != "owner" ]; then
       echo "${BOLD} Sorry, you are not the owner of this repo !"
     elif [ "$1" = "owner" ]; then
       if has_remote; then
