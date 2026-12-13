@@ -39,7 +39,7 @@ function ghv {
 
     if [ "$1" = "link" ]; then
       if has_remote; then
-        echo "https://github.com/$repo_owner/$repo_name"
+        echo "${repo_url%.git}"
       else
         echo "${BOLD} Sorry, this is a local repo !"
       fi
@@ -127,4 +127,3 @@ check_gh
 
 # Call ghv function
 ghv "$@"
-
